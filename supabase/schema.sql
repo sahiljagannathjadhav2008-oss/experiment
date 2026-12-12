@@ -1,5 +1,0 @@
--- Realtime channels are used for ephemeral cursor/presence and document broadcasts.
--- No database table is required for the starter collaboration flow.
--- In Supabase Dashboard > Database > Replication / Realtime, ensure Realtime is enabled.
--- Use a private channel and add authentication + RLS policies before exposing a public
--- production editing room. The starter uses a public broadcast channel for easy setup.
