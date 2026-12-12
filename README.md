@@ -1,37 +1,49 @@
-# Sahil Jadhav — Portfolio Studio
+# Sahil Jadhav — Agentic Developer Portfolio
 
-A dark, red/orange, reference-inspired interactive portfolio workspace. The canvas is the primary visual: oversized editorial typography, animated orbital artwork, floating decorative cursor markers, project rows, stats, toolkit and contact sections. The surrounding editor provides inspection, layer ordering, JSON editing, undo/redo and standalone HTML export.
+A dark, futuristic developer portfolio where five autonomous agent cursors (**Designer**, **Typography**, **Developer**, **Motion**, and **Director**) visibly draw layout wireframes, type headlines, assemble UI components, and inspect sections directly on the live website.
 
-## Run locally
+Works 100% statically on GitHub Pages with zero backend, database, or AI API keys required.
+
+## Quick Customization
+
+Edit [`src/data/portfolio.ts`](src/data/portfolio.ts) to update:
+- Your name, location, and availability status
+- Hero headline, description, and CTA labels
+- About philosophy copy and principle cards
+- Starter statistics (replace placeholder values with your exact metrics)
+- Projects list (includes **PDF Studio — Offline PDF Toolkit**; add live/GitHub URLs as you publish them)
+- Tech stack groups
+- Contact email and social profile URLs
+
+## Local Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-## GitHub Pages
-
-1. Upload the contents of this folder to the root of your repository.
-2. Open **Settings → Pages** and select **GitHub Actions** as the source.
-3. Push to `main` or `master`. The included workflow installs dependencies, runs tests, builds Vite and deploys `dist`.
-
-The workflow intentionally does not enable npm's setup-node cache, so it does not require a lockfile just to initialize Node.
-
-## Multiplayer
-
-Real shared cursors and document synchronization require a Supabase project. Copy `.env.example` to `.env` for local development, or add the `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and optional `VITE_ROOM_ID` repository variables for GitHub Actions. Run `supabase/schema.sql` in the Supabase SQL editor if using the provided schema. Without credentials the studio remains in local mode.
-
-The floating coloured cursor markers around the hero artwork are decorative motion graphics, not remote users. Actual collaborator cursors are shown only after Supabase Realtime connects. The build-command helper is local rule-based functionality, not an autonomous AI agent.
-
-## Tests and build
+## Testing & Verification
 
 ```bash
-npm test
+npx --yes tsx --test tests/*.test.ts
+npm run lint
 npm run build
 ```
 
-The automated Node tests pass in the supplied environment. A local Vite production build could not be verified here because dependency installation timed out; GitHub Actions will perform the actual dependency install and production build.
+## GitHub Pages Deployment
 
-## Edit portfolio content
+This repository includes [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) and automatic `GITHUB_REPOSITORY` subpath handling in [`vite.config.ts`](vite.config.ts).
 
-Use the Inspector, Layers panel or JSON editor in the studio. The project content starts in `src/content.js`.
+1. Push this project to a GitHub repository on the `main` branch.
+2. In your GitHub repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Every push to `main` automatically runs tests, builds `./dist` with the correct `/<repo-name>/` base path, and deploys to GitHub Pages.
+
+## Optional Real-Time Visitor Cursors (Supabase Realtime)
+
+The autonomous agent build runs locally with zero external dependencies. If you also want live visitors to see one another's cursors (clearly labeled separately as `Visitor`), configure these build-time environment variables:
+
+```bash
+VITE_SUPABASE_URL="https://your-project.supabase.co"
+VITE_SUPABASE_ANON_KEY="your-anon-key"
+VITE_ROOM_ID="portfolio-lobby"
+```
