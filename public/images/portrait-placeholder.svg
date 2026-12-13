@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1212"/><stop offset="0.6" stop-color="#140808"/><stop offset="1" stop-color="#050505" stop-opacity="0"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b3b33"/><stop offset="1" stop-color="#3a1c1a"/></linearGradient>
+    <radialGradient id="rim" cx="50%" cy="30%" r="60%"><stop offset="0" stop-color="#ff2a1f" stop-opacity=".35"/><stop offset="1" stop-color="#ff2a1f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="300" cy="260" rx="260" ry="320" fill="url(#rim)"/>
+  <!-- torso / jacket -->
+  <path d="M120 800 L130 470 Q140 380 230 350 L300 420 L370 350 Q460 380 470 470 L480 800 Z" fill="url(#suit)" stroke="#ff2a1f" stroke-opacity=".35" stroke-width="2"/>
+  <!-- lapels + shirt -->
+  <path d="M230 350 L300 560 L250 440 Z M370 350 L300 560 L350 440 Z" fill="#0a0404" stroke="#ff2a1f" stroke-opacity=".25"/>
+  <path d="M262 352 L300 420 L338 352 L300 330 Z" fill="#1d0b0b"/>
+  <!-- neck + head -->
+  <rect x="270" y="290" width="60" height="62" rx="20" fill="url(#skin)"/>
+  <ellipse cx="300" cy="215" rx="68" ry="86" fill="url(#skin)"/>
+  <path d="M232 205 Q236 120 300 118 Q366 120 368 205 Q350 150 300 150 Q250 150 232 205Z" fill="#0b0707"/>
+  <!-- arms in pockets -->
+  <path d="M130 470 Q95 620 190 700 L210 520Z" fill="#160a0a" stroke="#ff2a1f" stroke-opacity=".25"/>
+  <path d="M470 470 Q505 620 410 700 L390 520Z" fill="#160a0a" stroke="#ff2a1f" stroke-opacity=".25"/>
+  <text x="300" y="770" text-anchor="middle" font-family="monospace" font-size="14" letter-spacing="4" fill="#ff2a1f" fill-opacity=".5">PUT YOUR PHOTO IN public/images/portrait.png</text>
+</svg>
